@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\architecture-candidate.json",
+    "sha256": "2cfb77b9a9c238d98697243547fd74a1a04343f8e9cb0a7b1765f5b107870c34",
+    "bytes": 13537
+  },
+  "artifact": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-architecture.html",
+    "sha256": "6d8e00405dae3e072f308a610b02138f28234aba482652b67300d150013e5629",
+    "bytes": 858107
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-architecture.finalize.json",
+    "summaryReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-04T14:41:42.045Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3366,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

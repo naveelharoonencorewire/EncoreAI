@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Nudge - Proposed Agentic RAG Implementation",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-agentic-rag-proposal-20261105-093119/nudge-agentic-rag-proposal.html"
+  },
+  "lanes": [
+    {
+      "id": "entry",
+      "label": "1. Reuse Nudge's shared pipeline"
+    },
+    {
+      "id": "agent",
+      "label": "2. Add a bounded agent and tool adapters"
+    },
+    {
+      "id": "evidence",
+      "label": "3. Build evidence and assess coverage"
+    },
+    {
+      "id": "delivery",
+      "label": "4. Validate, save and deliver"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "question",
+      "lane": "entry",
+      "col": 0,
+      "type": "frontend",
+      "label": "User question",
+      "sublabel": "Typed / voice tool call",
+      "tag": "REUSE"
+    },
+    {
+      "id": "scope",
+      "lane": "entry",
+      "col": 1,
+      "type": "security",
+      "label": "Scope + resolution",
+      "sublabel": "Account / source / access",
+      "tag": "REUSE + REFACTOR"
+    },
+    {
+      "id": "context",
+      "lane": "entry",
+      "col": 2,
+      "type": "backend",
+      "label": "Prepare context",
+      "sublabel": "Memory + token budget",
+      "tag": "EXTEND"
+    },
+    {
+      "id": "dispatch",
+      "lane": "entry",
+      "col": 3,
+      "type": "backend",
+      "label": "Select execution",
+      "sublabel": "Direct or investigation",
+      "tag": "NEW"
+    },
+    {
+      "id": "direct",
+      "lane": "entry",
+      "col": 4,
+      "type": "backend",
+      "label": "Direct tool path",
+      "sublabel": "Simple lookup / flag off",
+      "tag": "REUSE"
+    },
+    {
+      "id": "reply",
+      "lane": "entry",
+      "col": 5,
+      "type": "frontend",
+      "label": "Answer + sources",
+      "sublabel": "Full / partial / clarify",
+      "tag": "EXTEND"
+    },
+    {
+      "id": "planner",
+      "lane": "agent",
+      "col": 3,
+      "type": "backend",
+      "label": "Choose next action",
+      "sublabel": "Tool / clarify / finish",
+      "tag": "NEW"
+    },
+    {
+      "id": "gate",
+      "lane": "agent",
+      "col": 4,
+      "type": "security",
+      "label": "Validate each call",
+      "sublabel": "Args / scope / deadline",
+      "tag": "NEW ADAPTER"
+    },
+    {
+      "id": "retrieve",
+      "lane": "agent",
+      "col": 5,
+      "type": "backend",
+      "label": "Execute retrieval",
+      "sublabel": "SQL; optional web",
+      "tag": "REUSE TOOLS"
+    },
+    {
+      "id": "ledger",
+      "lane": "evidence",
+      "col": 5,
+      "type": "database",
+      "label": "Evidence ledger",
+      "sublabel": "Source / account / period",
+      "tag": "NEW"
+    },
+    {
+      "id": "coverage",
+      "lane": "evidence",
+      "col": 4,
+      "type": "backend",
+      "label": "Assess coverage",
+      "sublabel": "What is still missing?",
+      "tag": "NEW"
+    },
+    {
+      "id": "compose",
+      "lane": "evidence",
+      "col": 3,
+      "type": "backend",
+      "label": "Compose result",
+      "sublabel": "Evidence-linked claims",
+      "tag": "EXTEND"
+    },
+    {
+      "id": "validate",
+      "lane": "delivery",
+      "col": 3,
+      "type": "security",
+      "label": "Validate claims",
+      "sublabel": "Repair once / fallback",
+      "tag": "NEW + REUSE"
+    },
+    {
+      "id": "save",
+      "lane": "delivery",
+      "col": 4,
+      "type": "database",
+      "label": "Save + trace run",
+      "sublabel": "Result / evidence / usage",
+      "tag": "EXTEND"
+    }
+  ],
+  "edges": [
+    {
+      "id": "question-to-scope",
+      "from": "question",
+      "to": "scope",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "scope-to-context",
+      "from": "scope",
+      "to": "context",
+      "label": "authorized",
+      "variant": "security"
+    },
+    {
+      "id": "context-to-dispatch",
+      "from": "context",
+      "to": "dispatch",
+      "label": "context",
+      "variant": "default"
+    },
+    {
+      "id": "dispatch-to-direct",
+      "from": "dispatch",
+      "to": "direct",
+      "label": "direct / off",
+      "variant": "default"
+    },
+    {
+      "id": "direct-to-reply",
+      "from": "direct",
+      "to": "reply",
+      "label": "existing answer",
+      "variant": "default"
+    },
+    {
+      "id": "dispatch-to-planner",
+      "from": "dispatch",
+      "to": "planner",
+      "label": "investigate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "planner-to-gate",
+      "from": "planner",
+      "to": "gate",
+      "label": "selected call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gate-to-retrieve",
+      "from": "gate",
+      "to": "retrieve",
+      "label": "valid + permitted",
+      "variant": "security"
+    },
+    {
+      "id": "retrieve-to-ledger",
+      "from": "retrieve",
+      "to": "ledger",
+      "label": "typed evidence",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ledger-to-coverage",
+      "from": "ledger",
+      "to": "coverage",
+      "label": "facts + coverage",
+      "variant": "default"
+    },
+    {
+      "id": "coverage-to-planner",
+      "from": "coverage",
+      "to": "planner",
+      "label": "gap + budget",
+      "variant": "emphasis",
+      "role": "return",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "coverage-to-compose",
+      "from": "coverage",
+      "to": "compose",
+      "label": "enough / limit",
+      "variant": "default"
+    },
+    {
+      "id": "planner-to-compose",
+      "from": "planner",
+      "to": "compose",
+      "label": "clarify / finish",
+      "variant": "default"
+    },
+    {
+      "id": "compose-to-validate",
+      "from": "compose",
+      "to": "validate",
+      "label": "draft + evidence",
+      "variant": "security"
+    },
+    {
+      "id": "validate-to-save",
+      "from": "validate",
+      "to": "save",
+      "label": "checked / qualified",
+      "variant": "emphasis"
+    },
+    {
+      "id": "save-to-reply",
+      "from": "save",
+      "to": "reply",
+      "label": "final result",
+      "variant": "emphasis",
+      "role": "return",
+      "route": "outside-right",
+      "fromSide": "right",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Proposed design - not implemented",
+      "items": [
+        "This diagram describes the proposed implementation plan from the conversation. It is not a map of deployed agent behavior.",
+        "REUSE names an existing foundation; EXTEND or REFACTOR requires changes; NEW names a proposed service. Every connecting path is part of the target design.",
+        "Integrate inside PipelineService after common intent, account, source and permission preparation. Select one owner for each complex turn to avoid duplicate legacy multipart execution.",
+        "Unresolved account/source ambiguity asks the user; invalid access is refused. The valid path shown proceeds only once these checks pass."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "What the agent does",
+      "items": [
+        "Investigate a customer's changes, compare several business views, or prepare a call with private figures and public research.",
+        "The planner chooses a permitted tool, sees its result, then chooses whether another retrieval is needed. A result-driven next step is the agentic part.",
+        "Simple numerical lookups use the existing direct path. When the feature flag is off, the application uses its existing routing.",
+        "Planner clarifications and finish requests go through result composition and final validation. Invalid calls stop as refused/error outcomes; they never execute a retrieval."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Implementation modules",
+      "items": [
+        "Add packages/api/src/agentic/: agentic.service.ts owns the loop; agent-model.provider.ts handles model tool calls; agent-tool.registry.ts defines the allowed schemas.",
+        "agent-tool.executor.ts enforces scope, arguments and cancellation; evidence.store.ts normalizes results; coverage.service.ts tracks missing requirements.",
+        "agent-context.ts budgets model input; agent-answer.validator.ts verifies claims; agent-result.adapter.ts returns PipelineResult; agent-run.repository.ts saves run records.",
+        "Extend app.module.ts, shared contracts, pipeline dispatch, answer generation, telemetry and later RealtimeService. Add a tenant/user-owned run and evidence migration."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Retrieval and data boundaries",
+      "items": [
+        "First release: reuse SalesToolRouter for briefing, revenue, trends, periods, product groups, items, returns, pricing and scorecards. Keep fixed parameterized SQL behind typed adapters.",
+        "The server injects the authenticated tenant/user scope and checks every account and feed. Model arguments cannot widen that scope.",
+        "Web research is a gated adapter using the existing ResearchProvider, source-tier rules and freshness checks. Keep private business records out of public search queries.",
+        "Later: document ingestion, extraction, permission/version metadata, chunking, indexing, retrieval and reranking. Return page-cited passages; support updates and deletion.",
+        "New analytics still require tested deterministic tools. An agent must not invent missing calculations or describe correlations as proven causes."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Evidence and answer contract",
+      "items": [
+        "Each evidence item records an ID, source kind, tool, tenant, customer, metric, value, unit, period, as-of date, retrieval time and source reference.",
+        "Answer claims reference evidence IDs. Check account, metric, unit and period together; a number appearing in a source is not enough.",
+        "Compute derived metrics in deterministic tools. Separate observed facts from suggested discussion points and public information from warehouse data.",
+        "Insufficient evidence produces a clarification, qualified partial result or an explicit unknown. Generation failure can use an evidence-based template; no reliable evidence produces an appropriate empty/error outcome."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Context and execution limits",
+      "items": [
+        "Keep conversation memory separate from the per-run agent workspace. The existing 4,000-byte memory cap applies to conversational context only.",
+        "Budget the entire model input: instructions, schemas, memory and selected evidence, with space reserved for output. Deduplicate results and remove irrelevant evidence.",
+        "Suggested initial caps: 3 retrieval rounds, 6 retrieval calls, 2 concurrent executions and at most 1 final-answer repair. These are proposals to calibrate, not measured limits.",
+        "Suggested deadlines: 30 seconds for SQL-only investigations and 90 seconds with research. Propagate cancellation and remaining time into every model, research and database operation.",
+        "Log observed actions, evidence references, outcomes, token usage and cost. Do not append an entire investigation transcript to conversation memory."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Implementation roadmap",
+      "items": [
+        "1. Baseline: select investigation questions and document expected evidence and outcomes.",
+        "2. Tool foundation: implement the registry, permission checks and evidence format with deterministic contract tests.",
+        "3. Typed MVP: deliver bounded SQL-only investigations behind NUDGE_AGENTIC_RAG=off by default.",
+        "4. Research: combine SQL and public evidence with source separation and citation validation.",
+        "5. Limited rollout: enable an internal cohort and compare quality, latency and cost with the baseline.",
+        "6. Voice: reuse the orchestrator with a shorter budget and test cancellation/interruption on real devices.",
+        "7. Documents: add indexed retrieval once document needs and permission requirements are established."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Delivery and release gates",
+      "items": [
+        "Typed chat reuses progress and source viewing. Show business progress such as Reviewing sales and Checking product changes.",
+        "Voice gives a short spoken result with fuller evidence on screen. Use a controlled reader for validated analytical text; free realtime paraphrasing still has only post-speech auditing.",
+        "Extend current evals with wrong-account requests, ambiguous follow-ups, period mismatches, conflicting sources, empty results, duplicate calls, cancellation and exhausted budgets.",
+        "Track task completeness, evidence correctness, unsupported claims, permission failures, tool calls, latency, tokens and cost. Release only after representative cases improve within agreed budgets.",
+        "First milestone: one typed customer investigation that combines several existing SQL tool results, cites its evidence and stops predictably. Retain a feature-flag rollback to existing routing."
+      ]
+    }
+  ]
+}

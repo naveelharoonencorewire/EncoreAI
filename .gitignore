@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.local
+.env.bak*
+.DS_Store
+coverage/
+logs/
+*.jsonl
+packages/web/dev-dist/
+packages/web/dist-mobile/
+packages/web/.env.mobile.local
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+local/
+
+# deploy images, built by docker save and copied to the server by hand
+nudge-*.tar.gz
+# the uncompressed intermediate, which exists whenever the save and the compression are two steps rather than a pipe
+nudge-*.tar

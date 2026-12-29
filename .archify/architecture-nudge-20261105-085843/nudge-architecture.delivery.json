@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ccde47a2-99eb-4d2e-9dbd-3f257789d2f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\architecture-candidate.json",
+  "output": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-architecture.html",
+  "specification": {
+    "sha256": "2cfb77b9a9c238d98697243547fd74a1a04343f8e9cb0a7b1765f5b107870c34",
+    "bytes": 13537
+  },
+  "artifact": {
+    "sha256": "6d8e00405dae3e072f308a610b02138f28234aba482652b67300d150013e5629",
+    "bytes": 858107
+  }
+}

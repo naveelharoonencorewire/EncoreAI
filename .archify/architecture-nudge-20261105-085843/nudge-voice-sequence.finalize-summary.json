@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\sequence-candidate.json",
+    "sha256": "42abd4aad9c8dde28e84278170455a72a85e857899f233b530b19104e39b9753",
+    "bytes": 8511
+  },
+  "artifact": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-voice-sequence.html",
+    "sha256": "1b0f76bca83deee9e7c2579b70e476fef68adc32403ec4da7ec5c2f30952ce9f",
+    "bytes": 846869
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-voice-sequence.finalize.json",
+    "summaryReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-voice-sequence.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-voice-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-04T14:41:42.045Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3026,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

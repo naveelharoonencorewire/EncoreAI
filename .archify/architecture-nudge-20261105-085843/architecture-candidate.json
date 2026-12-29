@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Nudge — Complete Technical Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-nudge-20261105-085843/nudge-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/idea4industry-com/nudge.git",
+      "revision": "8b3e1e2cee45e6f5749d198a2a12a9b1bae6900a"
+    }
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "Web + Mobile Client",
+      "sublabel": "React 19 / Vite 8 / Capacitor 8",
+      "pos": [
+        40,
+        245
+      ],
+      "size": [
+        205,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/web/package.json",
+          "line": 29,
+          "end_line": 54
+        },
+        {
+          "path": "packages/web/src/api.ts",
+          "line": 22,
+          "end_line": 79
+        },
+        {
+          "path": "packages/web/vite.config.ts",
+          "line": 7,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "NestJS Application",
+      "sublabel": "Auth / pipeline / text + voice API",
+      "pos": [
+        405,
+        245
+      ],
+      "size": [
+        230,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/main.ts",
+          "line": 20,
+          "end_line": 42
+        },
+        {
+          "path": "packages/api/src/conversation/conversation.controller.ts",
+          "line": 184,
+          "end_line": 232
+        },
+        {
+          "path": "packages/api/src/realtime/realtime.controller.ts",
+          "line": 45,
+          "end_line": 115
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Sales Tools + Data Router",
+      "sublabel": "Typed operations / scoped TTL cache",
+      "pos": [
+        795,
+        245
+      ],
+      "size": [
+        230,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/tools/sales-tools.ts",
+          "line": 83,
+          "end_line": 117
+        },
+        {
+          "path": "packages/api/src/data/sql-data.provider.ts",
+          "line": 85,
+          "end_line": 145
+        },
+        {
+          "path": "packages/api/src/cache/cache.service.ts",
+          "line": 47,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "type": "database",
+      "label": "SQL Server Analytics",
+      "sublabel": "Business tables / prepared insights",
+      "pos": [
+        1185,
+        245
+      ],
+      "size": [
+        205,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/data/sql/book-reads.ts",
+          "line": 214,
+          "end_line": 242
+        },
+        {
+          "path": "packages/api/src/data/sql/book-whisper-reads.ts",
+          "line": 20,
+          "end_line": 38
+        },
+        {
+          "path": "packages/api/src/data/sql-data.provider.ts",
+          "line": 130,
+          "end_line": 145
+        }
+      ]
+    },
+    {
+      "id": "realtime",
+      "type": "cloud",
+      "label": "OpenAI Realtime",
+      "sublabel": "Direct microphone + audio channel",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        205,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/web/src/realtime/openai-transport.ts",
+          "line": 46,
+          "end_line": 139
+        },
+        {
+          "path": "packages/api/src/realtime/realtime.broker.ts",
+          "line": 50,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "type": "cloud",
+      "label": "OpenAI Text + Research",
+      "sublabel": "Chat Completions / Responses search",
+      "pos": [
+        405,
+        40
+      ],
+      "size": [
+        230,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/llm/openai-llm.provider.ts",
+          "line": 530,
+          "end_line": 571
+        },
+        {
+          "path": "packages/api/src/research/openai-research.provider.ts",
+          "line": 61,
+          "end_line": 102
+        },
+        {
+          "path": "packages/api/src/app.module.ts",
+          "line": 284,
+          "end_line": 315
+        }
+      ]
+    },
+    {
+      "id": "appdata",
+      "type": "database",
+      "label": "SQL App Repositories",
+      "sublabel": "Threads / state / research / feedback",
+      "pos": [
+        405,
+        470
+      ],
+      "size": [
+        230,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/conversation/sqlserver-thread.repository.ts",
+          "line": 88,
+          "end_line": 164
+        },
+        {
+          "path": "packages/api/src/data/app-table-names.ts",
+          "line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "packages/api/src/app.module.ts",
+          "line": 256,
+          "end_line": 347
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "type": "backend",
+      "label": "Telemetry + Audit",
+      "sublabel": "Stages / figures / local text logs",
+      "pos": [
+        795,
+        470
+      ],
+      "size": [
+        230,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/common/telemetry.service.ts",
+          "line": 43,
+          "end_line": 96
+        },
+        {
+          "path": "packages/api/src/common/interaction-log.writer.ts",
+          "line": 118,
+          "end_line": 151
+        },
+        {
+          "path": "packages/api/src/realtime/realtime.controller.ts",
+          "line": 142,
+          "end_line": 189
+        }
+      ]
+    },
+    {
+      "id": "langsmith",
+      "type": "cloud",
+      "label": "LangSmith (Optional)",
+      "sublabel": "Async traces / metadata by default",
+      "pos": [
+        1185,
+        470
+      ],
+      "size": [
+        205,
+        76
+      ],
+      "sources": [
+        {
+          "path": "packages/api/src/common/langsmith.tracer.ts",
+          "line": 14,
+          "end_line": 55
+        },
+        {
+          "path": "packages/api/src/common/langsmith.tracer.ts",
+          "line": 62,
+          "end_line": 83
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-to-api",
+      "from": "client",
+      "to": "api",
+      "label": "HTTPS / WSS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-tools",
+      "from": "api",
+      "to": "tools",
+      "label": "scoped calls",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tools-to-business",
+      "from": "tools",
+      "to": "business",
+      "label": "TDS / TLS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-to-realtime",
+      "from": "client",
+      "to": "realtime",
+      "label": "WebRTC audio",
+      "variant": "default"
+    },
+    {
+      "id": "api-to-realtime",
+      "from": "api",
+      "to": "realtime",
+      "label": "mint secret",
+      "variant": "security"
+    },
+    {
+      "id": "api-to-models",
+      "from": "api",
+      "to": "models",
+      "label": "HTTPS",
+      "variant": "default"
+    },
+    {
+      "id": "api-to-appdata",
+      "from": "api",
+      "to": "appdata",
+      "label": "read / write",
+      "variant": "default"
+    },
+    {
+      "id": "api-to-ops",
+      "from": "api",
+      "to": "ops",
+      "label": "turn events",
+      "variant": "default"
+    },
+    {
+      "id": "ops-to-appdata",
+      "from": "ops",
+      "to": "appdata",
+      "label": "audit writes",
+      "variant": "dashed"
+    },
+    {
+      "id": "ops-to-langsmith",
+      "from": "ops",
+      "to": "langsmith",
+      "label": "key + enabled",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Product functions",
+      "items": [
+        "Typed chat and live voice share the sales pipeline; account search, suggestions, thread history and source-table inspection surround the conversation.",
+        "Account briefings and whispers; revenue, profit, trends, returns, pricing and quotes; invoices, items, product groups and recommendations.",
+        "Portfolio rankings, quiet/lapsed accounts, period comparisons, scorecards and call/week planning; product/company research and general trade questions.",
+        "Browser exports create text, Word (docx) and PDF (jsPDF); Capacitor provides native storage, sharing, files and speech."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Identity and permission gates",
+      "items": [
+        "POST /api/auth/sign-in checks MainUsers and territory membership; a custom HMAC-SHA256 signed session token lasts seven days. This is implemented session auth.",
+        "AuthGuard rejects missing/invalid tokens. Account IDs, tenant/entity and permitted feed categories constrain resolution, tools and cache keys.",
+        "Entity switching requires the server's domain policy and a held distributor, then reissues the token and revokes the prior one.",
+        "Web sessions use localStorage; native sessions use secure device storage. Model API keys stay in the server; voice clients receive a short-lived client secret."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Data ownership and persistence",
+      "items": [
+        "Business reads use fixed parameterized SQL with entity binding and a retry for selected transient failures. No model-generated SQL is executed.",
+        "The business and app data boxes are logical roles on the configured SQL Server, not evidence of separate database servers.",
+        "Seven writable tables: Nudge_ConversationThreads, Nudge_ConversationMessages, Nudge_ConversationMessageParts, Nudge_InteractionLog, Nudge_ResearchFindings, Nudge_AnswerFeedback and Nudge_VoiceSessions.",
+        "Conversation state and cache live in process; latest thread state is also saved for restoration. Without SQL: mock business data, SQLite threads when NUDGE_DB is set, otherwise memory.",
+        "Voice transcripts are saved through VoiceThreads in the implementation. The SQL README's statement that only typed threads are saved is stale. Audio media storage is not shown."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "AI modes and answer behavior",
+      "items": [
+        "Defaults in this revision: fast/smart text model gpt-5.4-mini; realtime gpt-realtime-2.1; research gpt-5.6-sol; input transcription gpt-transcribe. Environment settings override them; deployment values are unknown.",
+        "No OPENAI_API_KEY selects FakeLlmProvider and FakeRealtimeBroker. External research additionally requires NUDGE_RESEARCH=on; trade search has its own off switch.",
+        "Facts and calculations come from tools; many answers use deterministic formatters. Feed prose may use an LLM, checked against served figures with a deterministic fallback.",
+        "Research uses Responses web_search and URL-backed findings, with reuse of eligible findings from this server lifetime. Trade search may fall back to general model knowledge; its figure monitor runs after delivery."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Build and deployment",
+      "items": [
+        "pnpm 10 workspace: @nudge/shared (TypeScript contracts), @nudge/api (NestJS 11 / Express on Node 22), @nudge/web (React 19 / Vite 8). Runtime libraries include mssql, better-sqlite3, ws, helmet and langsmith.",
+        "One multi-stage node:22-slim image compiles the shared/API/web packages, copies the web bundle into /app/public and runs node dist/main.js as a non-root user on port 4000.",
+        "The documented server topology uses nginx HTTPS :443 to loopback :4000, with WebSocket upgrades. The Docker healthcheck calls /api/ready; /api/health and authenticated /api/metrics expose operations.",
+        "Compose defaults to offline providers and a persistent /app/logs volume. Real credentials, model keys, TLS and SQL schema setup are operator configuration.",
+        "Web PWA uses Workbox; mobile builds package dist-mobile in Capacitor iOS/Android with a configured HTTPS API origin and no service worker.",
+        "GitHub Actions checks formatting, lint, types, web/API tests, evals and web build. A separate mobile workflow builds Android/iOS artifacts. These are configured checks, not a test run performed for this diagram."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Scope and evidence",
+      "items": [
+        "Source-backed runtime overview at commit 8b3e1e2. Open nodes to inspect pinned code citations; detailed routing and voice interactions are in the companion diagrams.",
+        "Deployment is the repository's documented topology; live servers, database contents, model availability and real production configuration were not inspected.",
+        "Upstream creation/refresh of the analytics layer and every physical column are outside this runtime view. The model reads the prepared layer and ledger through application tools.",
+        "Figure validation checks served numeric forms and some identity rules; it does not prove every figure has the correct business interpretation."
+      ]
+    }
+  ]
+}

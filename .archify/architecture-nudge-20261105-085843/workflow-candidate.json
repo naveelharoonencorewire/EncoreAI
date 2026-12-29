@@ -1,0 +1,421 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Nudge — Question to Grounded Answer",
+    "locale": "en",
+    "output": ".archify/architecture-nudge-20261105-085843/nudge-answer-workflow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/idea4industry-com/nudge.git",
+      "revision": "8b3e1e2cee45e6f5749d198a2a12a9b1bae6900a"
+    }
+  },
+  "lanes": [
+    {
+      "id": "request",
+      "label": "Question + routing"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence + answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "lane": "request",
+      "col": 0,
+      "type": "frontend",
+      "label": "Ask a question",
+      "sublabel": "WebSocket / HTTP",
+      "sources": [
+        {
+          "path": "packages/web/src/api.ts",
+          "line": 22,
+          "end_line": 79
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "auth",
+      "lane": "request",
+      "col": 1,
+      "type": "security",
+      "label": "Verify session",
+      "sublabel": "Tenant + allowed book",
+      "sources": [
+        {
+          "path": "packages/api/src/auth/auth.guard.ts",
+          "line": 19,
+          "end_line": 29
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "context",
+      "lane": "request",
+      "col": 2,
+      "type": "backend",
+      "label": "Restore context",
+      "sublabel": "Thread / account / period",
+      "sources": [
+        {
+          "path": "packages/api/src/conversation/conversation.controller.ts",
+          "line": 64,
+          "end_line": 75
+        },
+        {
+          "path": "packages/api/src/conversation/conversation.controller.ts",
+          "line": 192,
+          "end_line": 202
+        },
+        {
+          "path": "packages/api/src/pipeline/pipeline.service.ts",
+          "line": 274,
+          "end_line": 309
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "route",
+      "lane": "request",
+      "col": 3,
+      "type": "backend",
+      "label": "Classify + route",
+      "sublabel": "Rules / model / follow-ups",
+      "sources": [
+        {
+          "path": "packages/api/src/pipeline/pipeline.service.ts",
+          "line": 503,
+          "end_line": 517
+        },
+        {
+          "path": "packages/api/src/pipeline/pipeline.service.ts",
+          "line": 1495,
+          "end_line": 1512
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "resolve",
+      "lane": "request",
+      "col": 4,
+      "type": "security",
+      "label": "Resolve account",
+      "sublabel": "Scope / feed permissions",
+      "sources": [
+        {
+          "path": "packages/api/src/pipeline/resolve-account.ts",
+          "line": 1,
+          "end_line": 100
+        },
+        {
+          "path": "packages/api/src/resolution/entity-resolution.service.ts",
+          "line": 99,
+          "end_line": 122
+        },
+        {
+          "path": "packages/api/src/tools/tool-context.ts",
+          "line": 79,
+          "end_line": 83
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "read",
+      "lane": "request",
+      "col": 5,
+      "type": "backend",
+      "label": "Run sales tools",
+      "sublabel": "Cache / SQL or mock",
+      "sources": [
+        {
+          "path": "packages/api/src/tools/sales-tools.ts",
+          "line": 83,
+          "end_line": 117
+        },
+        {
+          "path": "packages/api/src/tools/briefing-tools.ts",
+          "line": 43,
+          "end_line": 54
+        },
+        {
+          "path": "packages/api/src/data/sql-data.provider.ts",
+          "line": 85,
+          "end_line": 145
+        }
+      ],
+      "yOffset": -65.0
+    },
+    {
+      "id": "compose",
+      "lane": "evidence",
+      "col": 5,
+      "type": "backend",
+      "label": "Compose answer",
+      "sublabel": "Formatter / LLM prose",
+      "sources": [
+        {
+          "path": "packages/api/src/pipeline/account-feeds.ts",
+          "line": 300,
+          "end_line": 355
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "lane": "evidence",
+      "col": 4,
+      "type": "security",
+      "label": "Check figures",
+      "sublabel": "Use template on failure",
+      "sources": [
+        {
+          "path": "packages/api/src/validation/validation.service.ts",
+          "line": 35,
+          "end_line": 80
+        },
+        {
+          "path": "packages/api/src/pipeline/account-feeds.ts",
+          "line": 348,
+          "end_line": 370
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "lane": "evidence",
+      "col": 3,
+      "type": "database",
+      "label": "Save conversation",
+      "sublabel": "Turns + latest state",
+      "sources": [
+        {
+          "path": "packages/api/src/conversation/conversation.controller.ts",
+          "line": 204,
+          "end_line": 209
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "lane": "evidence",
+      "col": 2,
+      "type": "frontend",
+      "label": "Show the result",
+      "sublabel": "Answer / sources / as-of",
+      "sources": [
+        {
+          "path": "packages/web/src/App.tsx",
+          "line": 360,
+          "end_line": 429
+        },
+        {
+          "path": "packages/web/src/api.ts",
+          "line": 115,
+          "end_line": 132
+        }
+      ]
+    },
+    {
+      "id": "denied",
+      "lane": "request",
+      "col": 1,
+      "type": "security",
+      "label": "Reject request",
+      "sublabel": "Invalid session",
+      "sources": [
+        {
+          "path": "packages/api/src/auth/auth.guard.ts",
+          "line": 25,
+          "end_line": 29
+        }
+      ],
+      "yOffset": 65.0
+    },
+    {
+      "id": "clarify",
+      "lane": "request",
+      "col": 4,
+      "type": "backend",
+      "label": "Ask for a choice",
+      "sublabel": "Ambiguous / missing scope",
+      "sources": [
+        {
+          "path": "packages/api/src/pipeline/resolve-account.ts",
+          "line": 1,
+          "end_line": 100
+        },
+        {
+          "path": "packages/api/src/pipeline/pipeline.service.ts",
+          "line": 278,
+          "end_line": 299
+        }
+      ],
+      "yOffset": 65.0
+    },
+    {
+      "id": "research",
+      "lane": "request",
+      "col": 3,
+      "type": "cloud",
+      "label": "Public / trade path",
+      "sublabel": "Search when enabled",
+      "sources": [
+        {
+          "path": "packages/api/src/pipeline/trade-turn.ts",
+          "line": 93,
+          "end_line": 142
+        },
+        {
+          "path": "packages/api/src/research/openai-research.provider.ts",
+          "line": 61,
+          "end_line": 102
+        },
+        {
+          "path": "packages/api/src/app.module.ts",
+          "line": 284,
+          "end_line": 315
+        }
+      ],
+      "yOffset": 65.0
+    }
+  ],
+  "edges": [
+    {
+      "id": "input-to-auth",
+      "from": "input",
+      "to": "auth",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "auth-to-context",
+      "from": "auth",
+      "to": "context",
+      "label": "valid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "auth-to-denied",
+      "from": "auth",
+      "to": "denied",
+      "label": "invalid",
+      "variant": "security"
+    },
+    {
+      "id": "context-to-route",
+      "from": "context",
+      "to": "route",
+      "label": "question",
+      "variant": "default"
+    },
+    {
+      "id": "route-to-resolve",
+      "from": "route",
+      "to": "resolve",
+      "label": "account",
+      "variant": "default"
+    },
+    {
+      "id": "resolve-to-read",
+      "from": "resolve",
+      "to": "read",
+      "label": "permitted",
+      "variant": "security"
+    },
+    {
+      "id": "resolve-to-clarify",
+      "from": "resolve",
+      "to": "clarify",
+      "label": "unclear",
+      "variant": "default"
+    },
+    {
+      "id": "read-to-compose",
+      "from": "read",
+      "to": "compose",
+      "label": "facts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compose-to-validate",
+      "from": "compose",
+      "to": "validate",
+      "label": "draft",
+      "variant": "default"
+    },
+    {
+      "id": "validate-to-save",
+      "from": "validate",
+      "to": "save",
+      "label": "checked / fallback",
+      "variant": "emphasis"
+    },
+    {
+      "id": "save-to-show",
+      "from": "save",
+      "to": "show",
+      "label": "response",
+      "variant": "emphasis"
+    },
+    {
+      "id": "route-to-research",
+      "from": "route",
+      "to": "research",
+      "label": "public / trade",
+      "variant": "default"
+    },
+    {
+      "id": "research-to-save",
+      "from": "research",
+      "to": "save",
+      "label": "answer + links",
+      "variant": "default"
+    }
+  ],
+  "mainPath": [
+    "input",
+    "auth",
+    "context",
+    "route",
+    "resolve",
+    "read"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read the flow",
+      "items": [
+        "This traces a typical account answer. Book-wide questions use the same router and scoped tool family without requiring one account.",
+        "A clarification is a result saved in the conversation; the next turn resumes its pending question. Invalid authentication stops before the pipeline.",
+        "Typed messages prefer WSS /api/message/socket, with progress and checked drafts; unavailable sockets fall back to POST /api/message. Voice tool calls enter the same pipeline."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What counts as evidence",
+      "items": [
+        "The data adapter reads prepared whispers, revenue/product summaries and the sales ledger. Customer, feed and entity scope stay attached through the tools.",
+        "Numeric work is done in code and returned as formatted facts. The cache includes entity, scope, tool, customer, period and data version.",
+        "Answer checks compare numbers and selected identity rules to served data. Feed generation errors or unsupported figures select a deterministic answer; an empty bundle is explicitly not found."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Branches and limits",
+      "items": [
+        "The public/trade path is schematic: it rejoins the result lifecycle, including persistence and telemetry, while using its own source and validation rules.",
+        "Published lookup requires a key plus research=on; otherwise the app says research is unavailable. Trade search can fall back to unsearched knowledge and is labelled as general trade knowledge.",
+        "The diagram's validate/fallback step describes the business-feed path. Searched trade figures are monitored after delivery, so this branch is not a universal pre-release validation gate.",
+        "Unsupported analysis, unavailable data and refused topics return explicit qualified outcomes. Multi-part or multi-account turns execute the relevant branches and combine the answers."
+      ]
+    }
+  ]
+}

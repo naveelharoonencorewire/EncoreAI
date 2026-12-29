@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Deploy one branch of the private Nudge repository to the existing production host.
+#
+# Usage: nudge-deploy BRANCH
+# Example: nudge-deploy voice
+# Push the branch to GitHub first. This command deploys its current remote HEAD,
+# not uncommitted changes, a local-only commit, a tag, or an arbitrary commit ID.
+#
+# The server needs Docker, Git, Python 3, curl, flock, tar and an SSH deploy key
+# with read access to idea4industry-com/nudge. GitHub's host key is pinned in
+# ~/.ssh/nudge_github_known_hosts; the private key stays in ~/.ssh/nudge_github.
+# ~/nudge.env supplies the runtime configuration and secrets, and ~/nudge-logs
+# persists the app logs outside the container. This script never writes either.
+#
+# It fetches a clean snapshot, stamps and builds the image, then briefly stops
+# the current container while starting the replacement on 127.0.0.1:4000. A
+# failed build leaves the old container running. After cutover it checks the
+# reported commit and the SQL-backed readiness endpoint; a failed startup or
+# check restores the stopped container with its original configuration. The old
+# image remains available for manual rollback. Nginx and DNS are not changed.
+#
+# The script manages one service, not branch previews. It serializes deployments
+# with a lock, preserves the Docker restart policy, and removes its temporary
+# source snapshot after the run. See docs/deploying.md for setup and recovery.
+set -Eeuo pipefail
+
+if [[ $# -eq 1 && $1 == --help ]]; then
+  echo 'Usage: nudge-deploy BRANCH'
+  echo 'Fetch a pushed branch, build its image, replace the Nudge container, and verify readiness.'
+  echo 'A failed cutover restores the previous container. See docs/deploying.md for details.'
+  exit 0
+fi
+if [[ $# -ne 1 ]]; then
+  echo "Usage: nudge-deploy BRANCH" >&2
+  exit 2
+fi
+branch=$1
+if [[ $branch == -* ]] || ! git check-ref-format --branch "$branch" >/dev/null 2>&1; then
+  echo "Invalid branch name: $branch" >&2
+  exit 2
+fi
+
+repo_url='git@github.com:idea4industry-com/nudge.git'
+state_dir="$HOME/.cache/nudge-deploy"
+git_dir="$state_dir/repository.git"
+env_file="$HOME/nudge.env"
+logs_dir="$HOME/nudge-logs"
+key="$HOME/.ssh/nudge_github"
+known_hosts="$HOME/.ssh/nudge_github_known_hosts"
+mkdir -p "$state_dir"
+chmod 700 "$state_dir"
+# Protect the shared Git cache and container names from concurrent deployments.
+exec 9>"$state_dir/deploy.lock"
+flock -n 9 || { echo 'Another deployment is running.' >&2; exit 1; }
+for file in "$env_file" "$key" "$known_hosts"; do
+  [[ -r $file ]] || { echo "Required file is missing or unreadable: $file" >&2; exit 1; }
+done
+docker info >/dev/null
+[[ $(docker inspect -f '{{.State.Running}}' nudge 2>/dev/null) == true ]] || {
+  echo 'The existing nudge container is not running; inspect it before deploying.' >&2
+  exit 1
+}
+if docker inspect nudge-deploy-previous >/dev/null 2>&1; then
+  echo 'A previous deployment container exists; resolve it before deploying.' >&2
+  exit 1
+fi
+
+if [[ ! -d $git_dir ]]; then git init --bare -q "$git_dir"; fi
+# Batch mode prevents a server command from hanging on a password or host-key prompt.
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known_hosts"
+echo "Fetching branch $branch"
+git -C "$git_dir" fetch --no-tags "$repo_url" "refs/heads/$branch"
+commit=$(git -C "$git_dir" rev-parse --verify 'FETCH_HEAD^{commit}')
+short_commit=${commit:0:12}
+image="nudge:$short_commit"
+build_dir=$(mktemp -d "$state_dir/build.XXXXXXXX")
+old_renamed=0
+cleanup() {
+  status=$?
+  trap - EXIT
+  if (( status != 0 && old_renamed )); then
+    echo 'Deployment failed; restoring the previous container.' >&2
+    if docker inspect nudge >/dev/null 2>&1; then docker rm -f nudge >/dev/null || true; fi
+    if docker rename nudge-deploy-previous nudge && docker start nudge >/dev/null; then
+      echo 'Previous container restored.' >&2
+    else
+      echo 'Automatic rollback failed; inspect the Docker containers immediately.' >&2
+    fi
+  fi
+  rm -rf -- "$build_dir"
+  exit "$status"
+}
+trap cleanup EXIT
+# Build from the fetched commit rather than a mutable checkout or local .env.
+git -C "$git_dir" archive "$commit" | tar -x -C "$build_dir"
+built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+echo "Building $image from $branch ($commit)"
+docker build --pull --build-arg "NUDGE_COMMIT=$short_commit" --build-arg "NUDGE_BUILT_AT=$built_at" -t "$image" "$build_dir"
+
+# Keep the original container intact until the replacement passes both checks.
+docker rename nudge nudge-deploy-previous
+old_renamed=1
+docker stop nudge-deploy-previous >/dev/null
+docker run -d --name nudge --env-file "$env_file" -p 127.0.0.1:4000:4000 \
+  -v "$logs_dir:/app/logs" --memory=2g --memory-swap=2g --restart unless-stopped "$image" >/dev/null
+echo 'Waiting for the new application and database readiness...'
+# Health proves the requested commit is serving; readiness makes a database round trip.
+ready=0
+for ((attempt=1; attempt<=30; attempt++)); do
+  health=$(curl -fsS --max-time 3 http://127.0.0.1:4000/api/health 2>/dev/null || true)
+  if [[ -n $health ]] && python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("ok") is True and d.get("commit")==sys.argv[1] else 1)' "$short_commit" <<<"$health" 2>/dev/null \
+    && curl -fsS --max-time 5 http://127.0.0.1:4000/api/ready >/dev/null 2>&1; then
+    ready=1
+    break
+  fi
+  [[ $(docker inspect -f '{{.State.Running}}' nudge 2>/dev/null || true) == true ]] || break
+  sleep 3
+done
+if (( ! ready )); then
+  echo 'The new container did not become ready.' >&2
+  docker logs --tail 30 nudge >&2 || true
+  exit 1
+fi
+old_renamed=0
+docker rm nudge-deploy-previous >/dev/null || echo 'Warning: could not remove the stopped previous container.' >&2
+echo "Deployed branch $branch at $commit ($image)."

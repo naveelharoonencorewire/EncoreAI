@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a7da714f-b100-42af-be1f-d5995d016961",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\candidate.json",
+  "output": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\nudge-agentic-rag-proposal.html",
+  "specification": {
+    "sha256": "78c2e567ae651308b26ae51eb696221e366c4315d4671d8fe84dbc249a3be73d",
+    "bytes": 13497
+  },
+  "artifact": {
+    "sha256": "ae842a13aa665f0855ec3a73491fa08ae36a9b32b23e277c003a18fce1fd4eef",
+    "bytes": 866110
+  }
+}

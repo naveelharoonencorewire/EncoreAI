@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Nudge — Live Voice Request Sequence",
+    "locale": "en",
+    "output": ".archify/architecture-nudge-20261105-085843/nudge-voice-sequence.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/idea4industry-com/nudge.git",
+      "revision": "8b3e1e2cee45e6f5749d198a2a12a9b1bae6900a"
+    }
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Voice Client",
+      "sublabel": "Browser / Capacitor",
+      "sources": [
+        {
+          "path": "packages/web/src/realtime/openai-transport.ts",
+          "line": 46,
+          "end_line": 139
+        },
+        {
+          "path": "packages/web/src/realtime/voice-controller.ts",
+          "line": 829,
+          "end_line": 958
+        },
+        {
+          "path": "packages/web/src/realtime/openai-transport.ts",
+          "line": 216,
+          "end_line": 249
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Realtime API",
+      "sublabel": "Session + ownership",
+      "sources": [
+        {
+          "path": "packages/api/src/realtime/realtime.controller.ts",
+          "line": 45,
+          "end_line": 115
+        },
+        {
+          "path": "packages/api/src/realtime/realtime.controller.ts",
+          "line": 142,
+          "end_line": 189
+        },
+        {
+          "path": "packages/api/src/realtime/realtime.broker.ts",
+          "line": 50,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "type": "cloud",
+      "label": "OpenAI Realtime",
+      "sublabel": "Audio + function calls",
+      "sources": [
+        {
+          "path": "packages/api/src/realtime/realtime.broker.ts",
+          "line": 50,
+          "end_line": 101
+        },
+        {
+          "path": "packages/web/src/realtime/openai-transport.ts",
+          "line": 216,
+          "end_line": 249
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "type": "backend",
+      "label": "Shared Pipeline",
+      "sublabel": "Resolve / tool / format",
+      "sources": [
+        {
+          "path": "packages/api/src/realtime/realtime.service.ts",
+          "line": 108,
+          "end_line": 172
+        },
+        {
+          "path": "packages/api/src/pipeline/account-feeds.ts",
+          "line": 300,
+          "end_line": 370
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "label": "Data Providers",
+      "sublabel": "Cache / SQL / mock",
+      "sources": [
+        {
+          "path": "packages/api/src/tools/sales-tools.ts",
+          "line": 83,
+          "end_line": 117
+        },
+        {
+          "path": "packages/api/src/data/sql-data.provider.ts",
+          "line": 85,
+          "end_line": 145
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 350,
+      "label": "Start an authenticated voice session"
+    },
+    {
+      "from": 370,
+      "to": 805,
+      "label": "One account question and its tool call"
+    },
+    {
+      "from": 825,
+      "to": 1060,
+      "label": "Audit, history and shutdown"
+    }
+  ],
+  "messages": [
+    {
+      "id": "session",
+      "from": "browser",
+      "to": "api",
+      "y": 175,
+      "label": "POST /realtime/session",
+      "variant": "security",
+      "note": "Routes use the /api prefix."
+    },
+    {
+      "id": "secret",
+      "from": "api",
+      "to": "openai",
+      "y": 230,
+      "label": "Mint client secret",
+      "variant": "security"
+    },
+    {
+      "id": "issued",
+      "from": "openai",
+      "to": "api",
+      "y": 266,
+      "label": "Ephemeral secret",
+      "variant": "return"
+    },
+    {
+      "id": "config",
+      "from": "api",
+      "to": "browser",
+      "y": 302,
+      "label": "Session + tools",
+      "variant": "return"
+    },
+    {
+      "id": "webrtc",
+      "from": "browser",
+      "to": "openai",
+      "y": 396,
+      "label": "WebRTC + data channel",
+      "variant": "emphasis",
+      "note": "The API does not relay audio."
+    },
+    {
+      "id": "audio",
+      "from": "browser",
+      "to": "openai",
+      "y": 457,
+      "label": "Microphone audio",
+      "variant": "emphasis"
+    },
+    {
+      "id": "function",
+      "from": "openai",
+      "to": "browser",
+      "y": 493,
+      "label": "Function call + arguments",
+      "variant": "default"
+    },
+    {
+      "id": "tool",
+      "from": "browser",
+      "to": "api",
+      "y": 529,
+      "label": "POST /realtime/tool-call",
+      "variant": "security",
+      "note": "Server checks session ownership."
+    },
+    {
+      "id": "shared",
+      "from": "api",
+      "to": "pipeline",
+      "y": 590,
+      "label": "Run with scope + voice hint",
+      "variant": "emphasis"
+    },
+    {
+      "id": "query",
+      "from": "pipeline",
+      "to": "data",
+      "y": 626,
+      "label": "Read permitted evidence",
+      "variant": "default"
+    },
+    {
+      "id": "rows",
+      "from": "data",
+      "to": "pipeline",
+      "y": 662,
+      "label": "Facts + as-of",
+      "variant": "return"
+    },
+    {
+      "id": "written",
+      "from": "pipeline",
+      "to": "api",
+      "y": 698,
+      "label": "Spoken / written / figures",
+      "variant": "return"
+    },
+    {
+      "id": "result",
+      "from": "api",
+      "to": "browser",
+      "y": 734,
+      "label": "Tool result + figure ledger",
+      "variant": "return"
+    },
+    {
+      "id": "output",
+      "from": "browser",
+      "to": "openai",
+      "y": 770,
+      "label": "function_call_output",
+      "variant": "default"
+    },
+    {
+      "id": "speak",
+      "from": "openai",
+      "to": "browser",
+      "y": 855,
+      "label": "Stream spoken answer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "transcript",
+      "from": "browser",
+      "to": "api",
+      "y": 891,
+      "label": "POST transcript + turn report",
+      "variant": "dashed",
+      "note": "Figures are audited after speech."
+    },
+    {
+      "id": "end",
+      "from": "browser",
+      "to": "api",
+      "y": 952,
+      "label": "POST /realtime/end",
+      "variant": "default"
+    },
+    {
+      "id": "closed",
+      "from": "api",
+      "to": "browser",
+      "y": 988,
+      "label": "OK; release session state",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Audio and control ownership",
+      "items": [
+        "The browser negotiates WebRTC directly with OpenAI using an ephemeral secret. Tool calls return through the browser to the authenticated API; the API owns data permissions.",
+        "The client validates heard speech and controls when to create or interrupt a response. Hands-free and push-to-talk use the voice input gate; barge-in cancels/truncates playback.",
+        "Voice requests carry the server-pinned conversation/thread, so they continue the typed conversation's context. Tool arguments can provide routing hints while the shared pipeline still executes the scoped operation."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Spoken grounding is monitoring",
+      "items": [
+        "The server registers the tool's allowed figures in SpokenLedger. Posted assistant transcripts are checked against it, counted by grounding metrics and logged.",
+        "This transcript check runs after the model has streamed audio. It is not a pre-playback filter, and a trade answer can supply its own allowed figures.",
+        "A served number can still be attached to the wrong business meaning; the numeric allowlist does not prove semantic correctness."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Voice lifecycle and persistence",
+      "items": [
+        "Transcripts, diagnostics, usage and session end reasons feed logs, telemetry and optional SQL writers. VoiceThreads saves visible conversation lines for reopening.",
+        "Closing clears the spoken ledger and per-session memory, ends tracking and closes the voice thread. Browser teardown releases microphone and transport.",
+        "Without a model key, FakeRealtimeBroker simulates the session with browser speech recognition/speech. Read-aloud uses a separate reader session and can fall back to device/browser speech.",
+        "The sequence is illustrative ordering from code; vertical positions are not measured timings. Network-drop recovery and spoken period questions still need real-device validation, as recorded in the README."
+      ]
+    }
+  ]
+}

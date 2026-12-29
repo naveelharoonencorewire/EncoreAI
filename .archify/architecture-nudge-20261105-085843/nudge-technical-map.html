@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nudge | Complete Technical Map</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2c;--line:#25364c;--text:#e5edf8;--muted:#a6b6cb;--accent:#69d9e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+header{max-width:1460px;margin:auto;padding:28px 32px 20px}.eyebrow{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.16em}h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.035em;margin:5px 0 8px}p{color:var(--muted);margin:0;max-width:1000px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:20px}nav{display:flex;gap:8px;flex-wrap:wrap}button,.open{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:10px 15px;color:var(--text);background:var(--panel);cursor:pointer;text-decoration:none}button[aria-selected="true"]{background:#123847;border-color:var(--accent);color:#b7f8ff}.open{margin-left:auto}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{max-width:1460px;margin:auto;padding:0 20px 20px}iframe{display:block;width:100%;height:calc(100vh - 242px);min-height:650px;border:1px solid var(--line);border-radius:14px;background:#0b1220}footer{max-width:1460px;margin:auto;padding:0 32px 24px;color:var(--muted);font-size:12px}footer a{color:var(--accent)}.help{padding-top:10px;font-size:12px}
+@media(max-width:700px){header{padding:20px}main{padding:0 10px 15px}.open{margin-left:0}iframe{min-height:700px}footer{padding:0 20px 20px}}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f0f5fa;--panel:#fff;--line:#c7d6e4;--text:#172c43;--muted:#53677c;--accent:#087e91}button[aria-selected="true"]{background:#d9f4f7;color:#075769}}
+</style></head><body>
+<header><div class="eyebrow">Source-backed application map · Archify</div><h1>Nudge — Complete Technical Map</h1>
+<p>A React and Capacitor sales assistant backed by a NestJS application, scoped SQL Server tools and optional OpenAI text, research and realtime voice services.</p>
+<div class="bar"><nav role="tablist" aria-label="Technical diagrams">
+<button id="tab-architecture" role="tab" aria-selected="true" aria-controls="viewer" data-file="nudge-architecture.html">1 · System + technology</button>
+<button id="tab-workflow" role="tab" aria-selected="false" aria-controls="viewer" data-file="nudge-answer-workflow.html">2 · Answer workflow</button>
+<button id="tab-voice" role="tab" aria-selected="false" aria-controls="viewer" data-file="nudge-voice-sequence.html">3 · Voice sequence</button>
+</nav><a class="open" id="open" href="nudge-architecture.html" target="_blank" rel="noopener">Open full diagram ↗</a></div>
+<p class="help">Use each diagram's source links and detail cards to inspect functions, permissions, persistence, model settings, deployment and limitations. Each diagram also opens as a standalone HTML file.</p>
+</header>
+<main><iframe id="viewer" name="viewer" title="Nudge system architecture diagram" src="nudge-architecture.html"></iframe></main>
+<footer>Inspected repository revision <a href="https://github.com/idea4industry-com/nudge/tree/8b3e1e2cee45e6f5749d198a2a12a9b1bae6900a" target="_blank" rel="noopener">8b3e1e2</a> · 5 November 2026. All three diagrams passed Archify's automated validation, artifact and real-browser checks. Runtime configuration and production services were not inspected.</footer>
+<script>
+const tabs=[...document.querySelectorAll('[role="tab"]')],viewer=document.getElementById('viewer'),open=document.getElementById('open');
+function select(tab){tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});viewer.src=tab.dataset.file;viewer.title='Nudge '+tab.textContent.replace(/^\d+ · /,'')+' diagram';open.href=tab.dataset.file;location.hash=tab.id.replace('tab-','')}
+tabs.forEach((tab,i)=>{tab.tabIndex=i===0?0:-1;tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];select(next);next.focus()}})});
+const initial=tabs.find(t=>t.id==='tab-'+location.hash.slice(1));if(initial)select(initial);
+</script></body></html>

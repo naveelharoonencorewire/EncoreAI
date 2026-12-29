@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\candidate.json",
+    "sha256": "78c2e567ae651308b26ae51eb696221e366c4315d4671d8fe84dbc249a3be73d",
+    "bytes": 13497
+  },
+  "artifact": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\nudge-agentic-rag-proposal.html",
+    "sha256": "ae842a13aa665f0855ec3a73491fa08ae36a9b32b23e277c003a18fce1fd4eef",
+    "bytes": 866110
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\nudge-agentic-rag-proposal.finalize.json",
+    "summaryReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\nudge-agentic-rag-proposal.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\workflow-agentic-rag-proposal-20261105-093119\\nudge-agentic-rag-proposal.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-04T14:41:42.045Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4242,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

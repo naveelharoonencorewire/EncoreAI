@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b7f9031a-80d3-4c18-8da8-610d528a413b",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\workflow-candidate.json",
+  "output": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-answer-workflow.html",
+  "specification": {
+    "sha256": "20515b3ebad34a2096152877e8e6761798064422f0d33f328999905502c692e3",
+    "bytes": 11308
+  },
+  "artifact": {
+    "sha256": "61976d1a3f887bc4f3eeede022c8dc4426bdc6a67d1e04ca9e7e3de5efa36e5f",
+    "bytes": 858847
+  }
+}

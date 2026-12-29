@@ -1,0 +1,96 @@
+# runs the image on this machine with one command, docker compose up --build; the server runbook in docs/deploying.md uses docker run instead
+# with no settings at all it runs offline on mock data, the fake model and the voice simulator, and nothing leaves the machine
+
+services:
+  nudge:
+    build:
+      context: .
+      args:
+        # passed through so a running container can say what it is
+        NUDGE_COMMIT: ${NUDGE_COMMIT:-unknown}
+        NUDGE_BUILT_AT: ${NUDGE_BUILT_AT:-unknown}
+    # this machine alone, as the runbook binds it; NUDGE_BIND=0.0.0.0 reaches it from a phone on the same network, over plain HTTP
+    ports:
+      - '${NUDGE_BIND:-127.0.0.1}:${API_PORT:-4000}:4000'
+    # an allowlist and not a pass-through, so anything the API reads and this block omits is silently absent in the container
+    environment:
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
+      NUDGE_PASSWORD_RESET_TEMPLATE_ID: ${NUDGE_PASSWORD_RESET_TEMPLATE_ID:-}
+      NUDGE_PUBLIC_URL: ${NUDGE_PUBLIC_URL:-}
+      NUDGE_EMAIL_FROM: ${NUDGE_EMAIL_FROM:-noreply.datawhispers@idea4industry.com}
+      NUDGE_ENV: ${NUDGE_ENV:-docker}
+      NUDGE_VOICE_ENABLED: ${NUDGE_VOICE_ENABLED:-off}
+      API_PORT: 4000
+      # empty means same origin only, which is the point of serving the web bundle from the API
+      NUDGE_CORS_ORIGINS: ${NUDGE_CORS_ORIGINS:-}
+      # without this every restart signs every rep out, since the fallback is a key that dies with the process
+      NUDGE_AUTH_SECRET: ${NUDGE_AUTH_SECRET:-}
+      NUDGE_DEV_PASSWORD: ${NUDGE_DEV_PASSWORD:-}
+      NUDGE_DEV_ENTITIES: ${NUDGE_DEV_ENTITIES:-}
+      NUDGE_VOICE_LAB: ${NUDGE_VOICE_LAB:-}
+      NUDGE_VOICE_LAB_DAILY: ${NUDGE_VOICE_LAB_DAILY:-}
+      NUDGE_ENTITY_SWITCH_DOMAINS: ${NUDGE_ENTITY_SWITCH_DOMAINS:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # the API refuses to start on the offline doubles unless this is 1
+      NUDGE_OFFLINE: ${NUDGE_OFFLINE:-}
+      NUDGE_FAST_MODEL: ${NUDGE_FAST_MODEL:-}
+      NUDGE_SMART_MODEL: ${NUDGE_SMART_MODEL:-}
+      NUDGE_REALTIME_MODEL: ${NUDGE_REALTIME_MODEL:-}
+      NUDGE_READER_MODEL: ${NUDGE_READER_MODEL:-}
+      NUDGE_REALTIME_VOICE: ${NUDGE_REALTIME_VOICE:-cedar}
+      NUDGE_LIVE_MODEL: ${NUDGE_LIVE_MODEL:-gpt-live-1}
+      NUDGE_LIVE_VOICE: ${NUDGE_LIVE_VOICE:-cedar}
+      NUDGE_REALTIME_LANGUAGE: ${NUDGE_REALTIME_LANGUAGE:-en}
+      # GPT-Live uses connected seconds rather than Realtime token rates
+      NUDGE_LIVE_PRICE_PER_MINUTE: ${NUDGE_LIVE_PRICE_PER_MINUTE:-}
+      NUDGE_TRANSCRIBE_MODEL: ${NUDGE_TRANSCRIBE_MODEL:-}
+      NUDGE_VOICE_SPEED: ${NUDGE_VOICE_SPEED:-}
+      NUDGE_GROUNDING_THRESHOLD: ${NUDGE_GROUNDING_THRESHOLD:-}
+      # external research stays off unless this is on and a model key is set
+      NUDGE_RESEARCH: ${NUDGE_RESEARCH:-off}
+      NUDGE_RESPELL: ${NUDGE_RESPELL:-on}
+      NUDGE_NEAR_ACCOUNTS: ${NUDGE_NEAR_ACCOUNTS:-on}
+      NUDGE_RESEARCH_MODEL: ${NUDGE_RESEARCH_MODEL:-}
+      NUDGE_RESEARCH_EFFORT: ${NUDGE_RESEARCH_EFFORT:-}
+      NUDGE_RESEARCH_TIMEOUT_MS: ${NUDGE_RESEARCH_TIMEOUT_MS:-}
+      # the trade answers search the web on the same switch, and off puts them back on the model's own knowledge alone
+      NUDGE_TRADE_SEARCH: ${NUDGE_TRADE_SEARCH:-on}
+      NUDGE_TRADE_TIMEOUT_MS: ${NUDGE_TRADE_TIMEOUT_MS:-}
+      # the cited pages of a searched trade answer are read after it is sent, to count the figures none of them holds
+      NUDGE_TRADE_FIGURE_CHECK: ${NUDGE_TRADE_FIGURE_CHECK:-on}
+      # a visit brief's saving range, incentives and comparison points are checked against their cited pages before it is sent
+      NUDGE_PASSAGE_CHECK: ${NUDGE_PASSAGE_CHECK:-on}
+      # on, a feed question is answered from the few whispers that bear on it and the rest of the page is held for "more"
+      NUDGE_ANSWER_MODES: ${NUDGE_ANSWER_MODES:-on}
+      # on, a full typed briefing is written in report sections instead of following the ranking
+      NUDGE_BRIEFING_SECTIONS: ${NUDGE_BRIEFING_SECTIONS:-on}
+      NUDGE_SQL_SERVER: ${NUDGE_SQL_SERVER:-}
+      NUDGE_SQL_DATABASE: ${NUDGE_SQL_DATABASE:-}
+      NUDGE_SQL_USER: ${NUDGE_SQL_USER:-}
+      NUDGE_SQL_PASSWORD: ${NUDGE_SQL_PASSWORD:-}
+      NUDGE_SQL_ENTITY: ${NUDGE_SQL_ENTITY:-}
+      NUDGE_SQL_POOL_MAX: ${NUDGE_SQL_POOL_MAX:-20}
+      NUDGE_SQL_TRUST_SERVER_CERT: ${NUDGE_SQL_TRUST_SERVER_CERT:-}
+      # older name for NUDGE_SQL_ENTITY, which takes precedence over it
+      NUDGE_TENANT_ID: ${NUDGE_TENANT_ID:-}
+      # threads go to SQL Server when NUDGE_SQL_* is set, so this is only for running without one
+      NUDGE_DB: ${NUDGE_DB:-}
+      NUDGE_THREADS: ${NUDGE_THREADS:-}
+      NUDGE_APP_SQL: ${NUDGE_APP_SQL:-}
+      NUDGE_TRANSCRIPT_LOG: ${NUDGE_TRANSCRIPT_LOG:-}
+      NUDGE_DIAGNOSTICS_LOG: ${NUDGE_DIAGNOSTICS_LOG:-}
+      NUDGE_REVOKED_SESSIONS: ${NUDGE_REVOKED_SESSIONS:-}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-nudge}
+      LANGSMITH_TRACE_LEVEL: ${LANGSMITH_TRACE_LEVEL:-metadata}
+      # older switch for LANGSMITH_TRACE_LEVEL, where true means full
+      LANGSMITH_TRACE_PAYLOADS: ${LANGSMITH_TRACE_PAYLOADS:-}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-true}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-https://api.smith.langchain.com}
+    # the transcripts, voice diagnostics and signed out sessions outlive the container, as the runbook's log mount keeps them
+    volumes:
+      - nudge-logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  nudge-logs:

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\workflow-candidate.json",
+    "sha256": "20515b3ebad34a2096152877e8e6761798064422f0d33f328999905502c692e3",
+    "bytes": 11308
+  },
+  "artifact": {
+    "path": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-answer-workflow.html",
+    "sha256": "61976d1a3f887bc4f3eeede022c8dc4426bdc6a67d1e04ca9e7e3de5efa36e5f",
+    "bytes": 858847
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-answer-workflow.finalize.json",
+    "summaryReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-answer-workflow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-answer-workflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-04T14:41:42.045Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3581,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

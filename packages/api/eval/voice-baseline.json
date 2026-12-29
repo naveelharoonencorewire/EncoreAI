@@ -1,0 +1,33 @@
+{
+  "runs": 3,
+  "recorded": "2026-11-19",
+  "cases": {
+    "briefing": 3,
+    "call-preparation": 3,
+    "sales-last-year": 3,
+    "sales-last-six-months": 3,
+    "a-named-month": 3,
+    "growth-with-the-working": 3,
+    "orders-against-last-year": 3,
+    "top-items": 3,
+    "stopped-buying": 3,
+    "ordered-most-often": 3,
+    "returns": 3,
+    "item-history": 3,
+    "missing-lines": 3,
+    "groups-growing-and-falling": 3,
+    "scorecard-two-accounts": 3,
+    "priced-too-low": 3,
+    "agreement-pricing": 3,
+    "pricing-whispers": 3,
+    "opportunity-total": 3,
+    "accounts-declining": 3,
+    "what-to-lead-with": 3,
+    "trade-payback": 3,
+    "trade-ballpark": 3,
+    "trade-follow-up-keeps-its-subject": 3,
+    "a-company-outside-the-book": 3
+  },
+  "at": "1004 DYNALECTRIC COMPANY as 10010157",
+  "spent": "3 runs: realtime 2,563,825 in (2,274,688 cached), 12,531 out over 168 responses, $2.2669; gpt-5.4-mini-2026-03-17 88 calls, 103,367 in (7,936 cached), 8,213 out; gpt-5.6-luna 4 calls, 5 searches, 56,492 in (23,183 cached), 2,529 out"
+}

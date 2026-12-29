@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ba05062b-9913-4724-94d2-eb60d6b546ca",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\sequence-candidate.json",
+  "output": "C:\\Naveel\\GitHub Projects\\nudge\\.archify\\architecture-nudge-20261105-085843\\nudge-voice-sequence.html",
+  "specification": {
+    "sha256": "42abd4aad9c8dde28e84278170455a72a85e857899f233b530b19104e39b9753",
+    "bytes": 8511
+  },
+  "artifact": {
+    "sha256": "1b0f76bca83deee9e7c2579b70e476fef68adc32403ec4da7ec5c2f30952ce9f",
+    "bytes": 846869
+  }
+}
